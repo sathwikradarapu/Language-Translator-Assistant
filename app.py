@@ -1,11 +1,10 @@
-from google import genai
 from dotenv import load_dotenv
-import os
-
 load_dotenv()
+import os
+GEMINI_API_KEY=os.getenv("GEMINI_API_KEY")
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-
+from google import genai
+client = genai.Client(api_key="GEMINI_API_KEY")
 
 def language_translator(user_prompt):
     response = client.models.generate_content(
